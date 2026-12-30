@@ -9,10 +9,20 @@ build/
 *.key
 *.pem
 
-# Bases de datos locales
+# Bases de datos locales y carpetas de datos reales
+data/
 *.db
 *.sqlite
 *.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Reportes y respaldos generados localmente
+informe_*.pdf
+informe_*.csv
+respaldo_*.db
 
 # Comprobantes/fotos reales (no subir)
 adjuntos_comprobantes/*

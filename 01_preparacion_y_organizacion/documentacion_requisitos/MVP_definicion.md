@@ -1,6 +1,10 @@
 # MVP (Primera versión funcional) — Sistema de ventas
 
-**Estado:** borrador/propuesta para confirmar (tú decides qué entra o sale).
+**Estado:** borrador/propuesta original (histórico). La **versión beta implementada**
+avanzó más allá de este MVP e incluye pagos combinados, subadministradores,
+finanzas, informes PDF/CSV y sincronización entre dispositivos. Ver `README.md` y
+`03_diseno_datos_y_reglas_negocio/reglas_negocio/reglas_negocio_implementadas.md`
+para el alcance real de la beta.
 
 **Objetivo del MVP:** tener el flujo mínimo de ventas funcionando de punta a punta, antes de agregar módulos administrativos/financieros avanzados.
 

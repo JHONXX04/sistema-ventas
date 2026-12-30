@@ -1,0 +1,3 @@
+# El sistema usa únicamente la biblioteca estándar de Python 3.10+.
+# No requiere pip install ni conexión a internet para instalar dependencias.
+# Python 3.12 recomendado: https://www.python.org/downloads/
