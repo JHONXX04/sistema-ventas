@@ -1,0 +1,30 @@
+﻿# Dependencias / build (cuando se inicie el código)
+node_modules/
+dist/
+build/
+
+# Entornos y secretos
+.env
+.env.*
+*.key
+*.pem
+
+# Bases de datos locales
+*.db
+*.sqlite
+*.sqlite3
+
+# Comprobantes/fotos reales (no subir)
+adjuntos_comprobantes/*
+!adjuntos_comprobantes/.gitkeep
+
+# Logs y temporales
+*.log
+tmp/
+temp/
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
