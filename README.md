@@ -23,7 +23,23 @@ aprender y modificar, sin instalar paquetes externos ni bases de datos de servid
 
 ---
 
-## 2. Inicio rápido en Windows
+## 2. Encender el servidor con UN botón (recomendado)
+
+El **computador del negocio es el servidor** (sin nube y sin mensualidad).
+Haz doble clic en el acceso directo del Escritorio
+**`Sistema de Ventas - Servidor`** (o en `panel_servidor.bat`) y presiona el
+botón verde **▶ ENCENDER SERVIDOR**.
+
+El panel deja las **19 tablas listas**, guarda los datos en
+`data/servidor/sistema_ventas.db` y hace un **respaldo automático diario** en
+`data/servidor/respaldos/`. Cerrar el panel no apaga el servidor; usa el botón
+rojo para apagarlo. Ver
+`13_operacion_local_y_sincronizacion/servidor_principal_windows/servidor_un_clic.md`.
+
+También hay un acceso directo **`Sistema de Ventas - App`** en el Escritorio
+para abrir la ventana de ventas.
+
+### Alternativa por terminal
 
 Abrir PowerShell, Warp o Git Bash en la carpeta del proyecto:
 
@@ -145,6 +161,8 @@ Resultado verificado en la beta: **17 pruebas, todas OK** (ver
 | `app/repositorio.py` | Reglas de negocio (ventas, pagos, finanzas, informes) |
 | `app/sincronizacion.py` | Dispositivos, cola, idempotencia y descargas |
 | `app/servidor.py` | API HTTP del servidor principal |
+| `app/panel.py` | Panel de un clic: enciende/apaga el servidor local y hace respaldos |
+| `app/respaldos.py` | Respaldos consistentes y limpieza de copias antiguas |
 | `app/cliente.py` | Lógica local offline-first + consola |
 | `app/interfaz.py` | Interfaz gráfica Tkinter |
 | `app/exportar.py` | Generador CSV y PDF |

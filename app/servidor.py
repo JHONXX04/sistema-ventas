@@ -15,6 +15,8 @@ Variables de entorno opcionales:
 from __future__ import annotations
 
 import json
+import os
+import socket
 import sqlite3
 import tempfile
 import uuid
@@ -22,7 +24,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import config, db, exportar, repositorio as repo, seguridad, sincronizacion as sync
+from . import config, db, exportar, repositorio as repo, respaldos, seguridad, sincronizacion as sync
 from .seguridad import PermisoDenegado
 
 
@@ -341,15 +343,44 @@ def filas_csv(informe: dict) -> list[dict]:
     return filas
 
 
+def ips_locales() -> list[str]:
+    """Direcciones IPv4 del equipo para conectarse desde el celular por Wi-Fi."""
+    found = set()
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            ip = info[4][0]
+            if not ip.startswith(("127.", "169.254.")):
+                found.add(ip)
+    except OSError:
+        pass
+    return sorted(found)
+
+
+def archivo_pid() -> Path:
+    return Path(os.environ.get("SISTEMA_VENTAS_PID", str(config.DATA_DIR / "servidor" / "servidor.pid")))
+
+
 def iniciar(archivo_db: Path | str | None = None, puerto: int | None = None) -> None:
+    """Prepara tablas, hace respaldo diario y deja el servidor escuchando.
+
+    Es seguro ejecutarlo muchas veces: nunca borra ni duplica los datos existentes.
+    """
     ruta = Path(archivo_db or config.DB_SERVIDOR)
     db.inicializar(ruta, sembrar_datos=True)
     config.FOTOS_SERVIDOR.mkdir(parents=True, exist_ok=True)
+    respaldo = respaldos.respaldo_diario(ruta)
     Manejador.servidor_db = ruta
     puerto = puerto or config.PUERTO
     servidor = ThreadingHTTPServer((config.HOST, puerto), Manejador)
+    pid_file = archivo_pid()
+    pid_file.parent.mkdir(parents=True, exist_ok=True)
+    pid_file.write_text(str(os.getpid()), encoding="utf-8")
     print(f"Servidor del Sistema de ventas en http://{config.HOST}:{puerto}")
+    for ip in ips_locales():
+        print(f"  Desde el celular (mismo Wi-Fi): http://{ip}:{puerto}")
     print(f"Base de datos: {ruta}")
+    if respaldo:
+        print(f"Respaldo automático del día: {respaldo}")
     print("Cuentas de prueba: admin / Admin1234!  |  vendedor1 / Vendedor1234!  |  "
           "propietario1 / Propietario1234!")
     try:
@@ -358,6 +389,10 @@ def iniciar(archivo_db: Path | str | None = None, puerto: int | None = None) -> 
         print("\nServidor detenido.")
     finally:
         servidor.server_close()
+        try:
+            pid_file.unlink()
+        except OSError:
+            pass
 
 
 if __name__ == "__main__":
